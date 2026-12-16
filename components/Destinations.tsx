@@ -6,11 +6,10 @@ import { Icon } from "./Icon";
 import { Postcard } from "./art/Postcards";
 
 const AUTO_MS = 5200;
-const flavorLabels = [
-  ["umami", "Umami"],
-  ["sweet", "Sweet"],
-  ["heat", "Heat"],
-  ["bright", "Bright"],
+const mixLabels = [
+  ["pantry", "Local food"],
+  ["handmade", "Handmade"],
+  ["culture", "Culture"],
 ] as const;
 
 export function Destinations() {
@@ -74,20 +73,20 @@ export function Destinations() {
           <div>
             <span className="eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              This season&apos;s routes
+              The 2027 launch route
             </span>
             <h2 id="dest-title" className="h2">
-              Eight routes. One flight path <em className="serif">to you</em>.
+              Eight cities. Your first year of <em className="serif">boxes</em>.
             </h2>
           </div>
           <p className="lead">
-            Pick a destination to see what&apos;s flying in, who made it, and how it tastes. Every box ships with a
-            postcard from the region.
+            Pick a city to see what&apos;s in its box, meet the local businesses behind it, and see the mix of food,
+            handmade goods and culture you&apos;ll unbox.
           </p>
         </div>
 
         <div className="dest-grid">
-          <div ref={list} className="dest-list" role="tablist" aria-label="Destinations" aria-orientation="vertical" data-reveal>
+          <div ref={list} className="dest-list" role="tablist" aria-label="Launch cities" aria-orientation="vertical" data-reveal>
             {destinations.map((x, i) => {
               const on = x.id === active;
               return (
@@ -110,9 +109,9 @@ export function Destinations() {
                   <span className="dest-code">{x.code}</span>
                   <span className="dest-name">
                     {x.city}
-                    <small>{x.country}</small>
+                    <small>{x.state}</small>
                   </span>
-                  <span className="dest-time">{x.flight}</span>
+                  <span className="dest-time">{x.ships.replace(/ 2027$/, "")}</span>
                   {on && auto && inView && <span key={x.id} className="dest-timer" aria-hidden="true" />}
                 </button>
               );
@@ -135,7 +134,7 @@ export function Destinations() {
           >
             <div key={d.id} className="dest-card-head swap">
               <p className="dest-card-kicker">
-                {d.city}, {d.country}
+                {d.city}, {d.state}
               </p>
               <h3>{d.box}</h3>
               <p className="dest-card-tag">{d.tagline}</p>
@@ -143,16 +142,16 @@ export function Destinations() {
 
             <dl className="dest-facts">
               <div>
-                <dt>Flight</dt>
-                <dd>{d.flight}</dd>
+                <dt>Ships</dt>
+                <dd>{d.ships.replace(/^(\w{3})\w*/, "$1")}</dd>
               </div>
               <div>
-                <dt>Producers</dt>
-                <dd>{d.producers}</dd>
+                <dt>Makers</dt>
+                <dd>{d.makers}</dd>
               </div>
               <div>
-                <dt>Season</dt>
-                <dd>{d.season}</dd>
+                <dt>Box</dt>
+                <dd>No. {String(d.number).padStart(3, "0")}</dd>
               </div>
             </dl>
 
@@ -165,17 +164,46 @@ export function Destinations() {
                   {it.name}
                 </li>
               ))}
+              <li className="dest-experience" style={{ "--i": d.items.length } as React.CSSProperties}>
+                <span className="dest-item-icon">
+                  <Icon name={d.experience.icon} size={16} strokeWidth={1.8} />
+                </span>
+                <span>
+                  {d.experience.name}
+                  <small>Local experience</small>
+                </span>
+              </li>
             </ul>
 
+            <div className="dest-makers">
+              <p className="flavor-title">Meet the makers</p>
+              <ul key={`${d.id}-makers`}>
+                {d.businesses.map((b) => (
+                  <li key={b.name}>
+                    <strong>{b.name}</strong>
+                    <span>{b.kind}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="flavor">
-              <p className="flavor-title">Flavor profile</p>
-              {flavorLabels.map(([k, label]) => (
+              <p className="flavor-title">What&apos;s in the mix</p>
+              {mixLabels.map(([k, label]) => (
                 <div key={k} className="flavor-row">
                   <span>{label}</span>
-                  <span className="flavor-bar" role="meter" aria-label={`${label} intensity`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={d.flavor[k]}>
-                    <span style={{ width: `${d.flavor[k]}%` }} />
+                  <span
+                    className="flavor-bar"
+                    role="meter"
+                    aria-label={`${label} share of the box`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={d.mix[k]}
+                    aria-valuetext={`${d.mix[k]}%`}
+                  >
+                    <span style={{ width: `${d.mix[k]}%` }} />
                   </span>
-                  <span className="flavor-num">{d.flavor[k]}</span>
+                  <span className="flavor-num">{d.mix[k]}%</span>
                 </div>
               ))}
             </div>

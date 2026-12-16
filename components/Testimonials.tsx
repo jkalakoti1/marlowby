@@ -39,10 +39,10 @@ export function Testimonials() {
         <div className="section-head center" data-reveal>
           <span className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            Passenger notes
+            Preview testers
           </span>
           <h2 id="reviews-title" className="h2">
-            Postcards from <em className="serif">our kitchens</em>.
+            Notes from our <em className="serif">pilot boxes</em>.
           </h2>
         </div>
       </div>
@@ -63,7 +63,7 @@ export function Testimonials() {
         ))}
       </div>
       <p className="fineprint container" data-reveal>
-        Illustrative reviews for this demo.
+        Fictional reviews from pilot-box testers, for illustration.
       </p>
     </section>
   );

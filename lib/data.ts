@@ -1,265 +1,315 @@
 /**
- * Marlowby demo content.
- * Every figure, product, producer and review on this site is illustrative.
+ * Marlowby demo content: "Explore your city, one box at a time."
+ * Marlowby is a pre-launch subscription box featuring local products, small businesses and cultural
+ * experiences from a different U.S. city every month. Every business, figure and review here is
+ * fictional and illustrative.
  */
 
 export type IconName =
   | "leaf"
   | "citrus"
-  | "soup"
   | "bean"
   | "flame"
   | "cookie"
   | "wheat"
-  | "fish"
   | "sparkles"
   | "droplet"
   | "nut"
   | "coffee"
   | "grape"
-  | "flower";
+  | "flower"
+  | "music"
+  | "map"
+  | "palette"
+  | "ticket"
+  | "gem"
+  | "shell";
 
-export type Flavor = { umami: number; sweet: number; heat: number; bright: number };
+/** Share of each box by kind of item, in percent (sums to 100). */
+export type BoxMix = { pantry: number; handmade: number; culture: number };
 
 export type Destination = {
   id: string;
   city: string;
-  country: string;
+  state: string;
   code: string;
   lat: number;
   lon: number;
   color: string;
   box: string;
   tagline: string;
-  flight: string;
-  producers: number;
-  season: string;
+  /** Box number on the 2027 launch route. */
+  number: number;
+  ships: string;
+  makers: number;
   items: { name: string; icon: IconName }[];
-  flavor: Flavor;
+  experience: { name: string; icon: IconName };
+  businesses: { name: string; kind: string }[];
+  mix: BoxMix;
 };
 
 export const destinations: Destination[] = [
   {
-    id: "kyoto",
-    city: "Kyoto",
-    country: "Japan",
-    code: "KIX",
-    lat: 35.01,
-    lon: 135.77,
-    color: "#E8789A",
-    box: "Kyoto Pantry",
-    tagline: "Quiet umami from tea fields and temple kitchens.",
-    flight: "13h 50m",
-    producers: 6,
-    season: "Spring",
-    items: [
-      { name: "Uji ceremonial matcha", icon: "leaf" },
-      { name: "Yuzu kosho paste", icon: "citrus" },
-      { name: "Shiitake dashi pearls", icon: "soup" },
-      { name: "Kuromame bean sweets", icon: "bean" },
-    ],
-    flavor: { umami: 92, sweet: 48, heat: 34, bright: 70 },
-  },
-  {
-    id: "oaxaca",
-    city: "Oaxaca",
-    country: "Mexico",
-    code: "OAX",
-    lat: 17.07,
-    lon: -96.73,
-    color: "#EE7A4C",
-    box: "Oaxaca Market",
-    tagline: "Smoke, cacao and seven kinds of mole.",
-    flight: "5h 10m",
-    producers: 5,
-    season: "Autumn",
-    items: [
-      { name: "Mole negro paste", icon: "flame" },
-      { name: "Stone-ground cacao", icon: "cookie" },
-      { name: "Chile pasilla flakes", icon: "sparkles" },
-      { name: "Blue-corn tostadas", icon: "wheat" },
-    ],
-    flavor: { umami: 70, sweet: 55, heat: 84, bright: 40 },
-  },
-  {
-    id: "amalfi",
-    city: "Amalfi",
-    country: "Italy",
-    code: "NAP",
-    lat: 40.63,
-    lon: 14.6,
-    color: "#E9B42F",
-    box: "Amalfi Coast",
-    tagline: "Sun-cured lemons and slow Sunday lunches.",
-    flight: "9h 05m",
-    producers: 7,
-    season: "Summer",
-    items: [
-      { name: "Sfusato lemon marmalade", icon: "citrus" },
-      { name: "Colatura di alici", icon: "fish" },
-      { name: "Bronze-cut paccheri", icon: "wheat" },
-      { name: "Almond-lemon biscotti", icon: "cookie" },
-    ],
-    flavor: { umami: 60, sweet: 62, heat: 20, bright: 95 },
-  },
-  {
-    id: "marrakech",
-    city: "Marrakech",
-    country: "Morocco",
-    code: "RAK",
-    lat: 31.63,
-    lon: -7.99,
-    color: "#D98443",
-    box: "Marrakech Souk",
-    tagline: "Warm spice and slow-cooked sweetness.",
-    flight: "7h 30m",
-    producers: 5,
-    season: "Winter",
-    items: [
-      { name: "Ras el hanout", icon: "sparkles" },
-      { name: "Preserved beldi lemons", icon: "citrus" },
-      { name: "Cold-pressed argan oil", icon: "droplet" },
-      { name: "Medjool dates", icon: "nut" },
-    ],
-    flavor: { umami: 55, sweet: 74, heat: 62, bright: 58 },
-  },
-  {
-    id: "kerala",
-    city: "Kerala",
-    country: "India",
-    code: "COK",
-    lat: 9.93,
-    lon: 76.27,
-    color: "#3FA672",
-    box: "Kerala Spice Route",
-    tagline: "Pepper vines, coconut groves and monsoon air.",
-    flight: "17h 20m",
-    producers: 8,
-    season: "Monsoon",
-    items: [
-      { name: "Tellicherry black pepper", icon: "sparkles" },
-      { name: "Green cardamom pods", icon: "leaf" },
-      { name: "Coconut jaggery", icon: "cookie" },
-      { name: "Banana-leaf chai blend", icon: "coffee" },
-    ],
-    flavor: { umami: 50, sweet: 60, heat: 88, bright: 52 },
-  },
-  {
-    id: "cusco",
-    city: "Cusco",
-    country: "Peru",
-    code: "CUZ",
-    lat: -13.53,
-    lon: -71.97,
-    color: "#8E62D9",
-    box: "Andean Highlands",
-    tagline: "Purple corn, golden chiles and high-altitude grains.",
-    flight: "8h 45m",
-    producers: 4,
-    season: "Harvest",
-    items: [
-      { name: "Ají amarillo paste", icon: "flame" },
-      { name: "Tricolor quinoa", icon: "wheat" },
-      { name: "Purple-corn chicha mix", icon: "grape" },
-      { name: "Urubamba cacao nibs", icon: "bean" },
-    ],
-    flavor: { umami: 58, sweet: 50, heat: 72, bright: 66 },
-  },
-  {
-    id: "crete",
-    city: "Crete",
-    country: "Greece",
-    code: "HER",
-    lat: 35.34,
-    lon: 25.14,
-    color: "#3F86DB",
-    box: "Cretan Table",
-    tagline: "Wild thyme, olive groves and island honey.",
-    flight: "10h 15m",
-    producers: 6,
-    season: "Early summer",
-    items: [
-      { name: "Early-harvest olive oil", icon: "droplet" },
-      { name: "Wild thyme honey", icon: "flower" },
-      { name: "Barley dakos rusks", icon: "wheat" },
-      { name: "Malotira mountain tea", icon: "leaf" },
-    ],
-    flavor: { umami: 52, sweet: 66, heat: 18, bright: 76 },
-  },
-  {
-    id: "hoian",
-    city: "Hoi An",
-    country: "Vietnam",
-    code: "DAD",
-    lat: 15.88,
-    lon: 108.33,
+    id: "new-york",
+    city: "New York City",
+    state: "New York",
+    code: "JFK",
+    lat: 40.71,
+    lon: -74.01,
     color: "#22A99A",
-    box: "Hoi An Kitchen",
-    tagline: "Lanterns, lemongrass and long-simmered broth.",
-    flight: "19h 30m",
-    producers: 5,
-    season: "Dry season",
+    box: "Big Apple",
+    tagline: "Bagels, street food and five boroughs full of makers.",
+    number: 1,
+    ships: "May 2027",
+    makers: 7,
     items: [
-      { name: "First-press fish sauce", icon: "fish" },
-      { name: "Robusta phin coffee", icon: "coffee" },
-      { name: "Star anise & cassia", icon: "sparkles" },
-      { name: "Lemongrass chili crisp", icon: "flame" },
+      { name: "Everything bagel seasoning", icon: "wheat" },
+      { name: "Small-batch hot honey", icon: "droplet" },
+      { name: "Black and white cookies", icon: "cookie" },
+      { name: "Screen-printed city tote", icon: "palette" },
     ],
-    flavor: { umami: 88, sweet: 40, heat: 66, bright: 78 },
+    experience: { name: "Brooklyn street art walk map", icon: "map" },
+    businesses: [
+      { name: "Five Borough Bagel Co.", kind: "Bagel bakery, Lower East Side" },
+      { name: "Stoop and Stitch", kind: "Tote makers, Bushwick" },
+    ],
+    mix: { pantry: 50, handmade: 30, culture: 20 },
+  },
+  {
+    id: "seattle",
+    city: "Seattle",
+    state: "Washington",
+    code: "SEA",
+    lat: 47.61,
+    lon: -122.33,
+    color: "#3F86DB",
+    box: "Emerald City",
+    tagline: "Coffee roasters, market stalls and evergreen views of the Sound.",
+    number: 2,
+    ships: "June 2027",
+    makers: 6,
+    items: [
+      { name: "Small-batch espresso beans", icon: "coffee" },
+      { name: "Wild blackberry jam", icon: "grape" },
+      { name: "Smoked sea salt", icon: "droplet" },
+      { name: "Hand-thrown coffee mug", icon: "palette" },
+    ],
+    experience: { name: "Waterfront market tasting map", icon: "map" },
+    businesses: [
+      { name: "Rainfall Roasting Co.", kind: "Coffee roasters, Capitol Hill" },
+      { name: "Salish Sea Pottery", kind: "Ceramic studio, Ballard" },
+    ],
+    mix: { pantry: 55, handmade: 30, culture: 15 },
+  },
+  {
+    id: "nashville",
+    city: "Nashville",
+    state: "Tennessee",
+    code: "BNA",
+    lat: 36.16,
+    lon: -86.78,
+    color: "#E9A92F",
+    box: "Music City",
+    tagline: "Hot chicken spice, honky-tonk records and songs written on Broadway.",
+    number: 3,
+    ships: "July 2027",
+    makers: 6,
+    items: [
+      { name: "Hot chicken spice blend", icon: "flame" },
+      { name: "Tennessee sorghum syrup", icon: "droplet" },
+      { name: "Stone-ground grits", icon: "wheat" },
+      { name: "Local-band vinyl single", icon: "music" },
+    ],
+    experience: { name: "Songwriter night ticket voucher", icon: "ticket" },
+    businesses: [
+      { name: "Cumberland Pepper Co.", kind: "Spice blender, East Nashville" },
+      { name: "Low Lantern Records", kind: "Indie record label, 12South" },
+    ],
+    mix: { pantry: 45, handmade: 25, culture: 30 },
+  },
+  {
+    id: "honolulu",
+    city: "Honolulu",
+    state: "Hawaii",
+    code: "HNL",
+    lat: 21.31,
+    lon: -157.86,
+    color: "#E8789A",
+    box: "Island Aloha",
+    tagline: "Island coffee, tropical fruit and the aloha spirit of Oahu.",
+    number: 4,
+    ships: "August 2027",
+    makers: 5,
+    items: [
+      { name: "Hawaii-grown coffee", icon: "coffee" },
+      { name: "Passion fruit butter", icon: "citrus" },
+      { name: "Macadamia nut brittle", icon: "nut" },
+      { name: "Hand-printed tea towel", icon: "palette" },
+    ],
+    experience: { name: "Beginner ukulele video lesson", icon: "music" },
+    businesses: [
+      { name: "Makana Fruit Kitchen", kind: "Fruit butters, Kaimuki" },
+      { name: "Ohana Print Studio", kind: "Textile printers, Kakaako" },
+    ],
+    mix: { pantry: 55, handmade: 30, culture: 15 },
+  },
+  {
+    id: "boston",
+    city: "Boston",
+    state: "Massachusetts",
+    code: "BOS",
+    lat: 42.36,
+    lon: -71.06,
+    color: "#E8644A",
+    box: "Harbor and History",
+    tagline: "Chowder, cobblestones and the city where American history began.",
+    number: 5,
+    ships: "September 2027",
+    makers: 6,
+    items: [
+      { name: "New England chowder mix", icon: "wheat" },
+      { name: "Cranberry relish", icon: "grape" },
+      { name: "Boston cream fudge", icon: "cookie" },
+      { name: "Freedom Trail enamel pin", icon: "gem" },
+    ],
+    experience: { name: "Freedom Trail walking guide", icon: "map" },
+    businesses: [
+      { name: "Old Harbor Provisions", kind: "Chowder kitchen, North End" },
+      { name: "Back Bay Fudge Kitchen", kind: "Candy makers, Back Bay" },
+    ],
+    mix: { pantry: 55, handmade: 20, culture: 25 },
+  },
+  {
+    id: "austin",
+    city: "Austin",
+    state: "Texas",
+    code: "AUS",
+    lat: 30.27,
+    lon: -97.74,
+    color: "#D9783F",
+    box: "Hill Country",
+    tagline: "Breakfast tacos, barbecue rubs and live music every night of the week.",
+    number: 6,
+    ships: "October 2027",
+    makers: 6,
+    items: [
+      { name: "Brisket barbecue rub", icon: "flame" },
+      { name: "Roasted salsa verde", icon: "leaf" },
+      { name: "Texas pecan brittle", icon: "nut" },
+      { name: "Local gig poster print", icon: "palette" },
+    ],
+    experience: { name: "Live music venue guide", icon: "music" },
+    businesses: [
+      { name: "Barton Creek Rub Co.", kind: "Barbecue rubs, East Austin" },
+      { name: "South Congress Print Shop", kind: "Poster studio, South Congress" },
+    ],
+    mix: { pantry: 50, handmade: 25, culture: 25 },
+  },
+  {
+    id: "las-vegas",
+    city: "Las Vegas",
+    state: "Nevada",
+    code: "LAS",
+    lat: 36.17,
+    lon: -115.14,
+    color: "#D9469E",
+    box: "Neon Nights",
+    tagline: "Desert sunsets, neon lights and kitchens that never close.",
+    number: 7,
+    ships: "November 2027",
+    makers: 5,
+    items: [
+      { name: "Chili-lime desert seasoning", icon: "flame" },
+      { name: "Prickly pear candy", icon: "cookie" },
+      { name: "Mojave wildflower honey", icon: "droplet" },
+      { name: "Mini neon sign night light", icon: "sparkles" },
+    ],
+    experience: { name: "Downtown neon walking map", icon: "map" },
+    businesses: [
+      { name: "Mojave Bloom Honey", kind: "Beekeepers, Henderson" },
+      { name: "Fremont Glow Works", kind: "Neon artists, Arts District" },
+    ],
+    mix: { pantry: 45, handmade: 30, culture: 25 },
+  },
+  {
+    id: "new-orleans",
+    city: "New Orleans",
+    state: "Louisiana",
+    code: "MSY",
+    lat: 29.95,
+    lon: -90.07,
+    color: "#8E62D9",
+    box: "Crescent City",
+    tagline: "Chicory coffee, Creole spice and jazz on every corner.",
+    number: 8,
+    ships: "December 2027",
+    makers: 6,
+    items: [
+      { name: "Chicory coffee blend", icon: "coffee" },
+      { name: "Creole seasoning", icon: "flame" },
+      { name: "Beignet mix", icon: "wheat" },
+      { name: "Brass band vinyl single", icon: "music" },
+    ],
+    experience: { name: "French Quarter jazz playlist", icon: "music" },
+    businesses: [
+      { name: "Bayou Bean Roasters", kind: "Coffee roasters, Bywater" },
+      { name: "Second Line Spice Co.", kind: "Spice blenders, Treme" },
+    ],
+    mix: { pantry: 55, handmade: 15, culture: 30 },
   },
 ];
 
-/** Where every route lands before the last mile. Illustrative. */
-export const hub = { label: "MBY Hub", lat: 40.64, lon: -73.78 };
+/** Marlowby headquarters, where every route is planned. Illustrative. */
+export const hub = { label: "Marlowby HQ", lat: 39.1, lon: -94.58 };
 
 export const marqueeCities = [
-  "Kyoto",
-  "Oaxaca",
-  "Amalfi",
-  "Marrakech",
-  "Kerala",
-  "Cusco",
-  "Crete",
-  "Hoi An",
-  "Tbilisi",
-  "Lisbon",
-  "Seoul",
-  "Istanbul",
-  "Cape Town",
-  "Bangkok",
-  "Lima",
-  "Copenhagen",
+  "New York City",
+  "Seattle",
+  "Nashville",
+  "Honolulu",
+  "Boston",
+  "Austin",
+  "Las Vegas",
+  "New Orleans",
+  "Chicago",
+  "San Francisco",
+  "Denver",
+  "Miami",
+  "Portland",
+  "Charleston",
+  "Santa Fe",
+  "Detroit",
 ];
 
 export const stats = [
-  { value: 64, decimals: 0, suffix: "", label: "Countries on our route map" },
-  { value: 2.4, decimals: 1, suffix: "M", label: "Boxes landed at doorsteps" },
-  { value: 1200, decimals: 0, suffix: "+", label: "Small producers paid upfront" },
-  { value: 72, decimals: 0, suffix: "h", label: "Average harvest-to-door time" },
+  { value: 8, decimals: 0, suffix: "", label: "Cities on our 2027 launch route" },
+  { value: 120, decimals: 0, suffix: "+", label: "Local small businesses signed up" },
+  { value: 12.4, decimals: 1, suffix: "K", label: "Explorers on the waitlist" },
+  { value: 70, decimals: 0, suffix: "%", label: "Of every box's cost paid to local makers" },
 ];
 
-/** Boxes delivered per month, in thousands. Illustrative. */
-export const growth = [118, 131, 127, 149, 162, 158, 181, 197, 214, 209, 236, 262];
+/** Waitlist sign-ups in 2026, running total in thousands. Illustrative. */
+export const growth = [0.4, 0.9, 1.6, 2.3, 3.1, 4.2, 5.3, 6.4, 7.8, 9.1, 10.7, 12.4];
 
 export const steps = [
   {
-    title: "Pick your route",
-    text: "Choose a box size and how often you fly. Skip, pause or switch whenever you like.",
+    title: "Pick your plan",
+    text: "Choose a box size and how often you explore. Skip, pause or switch whenever you like.",
     icon: "compass",
   },
   {
-    title: "We source at origin",
-    text: "Our scouts work directly with small producers and pay fair prices up front.",
+    title: "We scout the city",
+    text: "Local scouts find independent makers, shops and artists, and pay them upfront for every item.",
     icon: "handshake",
   },
   {
-    title: "Flown, never shipped",
-    text: "Packed in compostable cold-chain liners and airborne within 72 hours of harvest.",
+    title: "Packed and on its way",
+    text: "Every box ships free to all 50 states in recyclable, compostable packaging.",
     icon: "plane",
   },
   {
-    title: "Unbox the world",
-    text: "Cook with recipes from local chefs and meet the people behind every jar.",
+    title: "Unbox the city",
+    text: "Taste it, use it, explore it, and meet the people behind every product.",
     icon: "package",
   },
 ] as const;
@@ -267,10 +317,11 @@ export const steps = [
 export type BillingId = "monthly" | "sixmonth" | "annual";
 export type PlanId = "taster" | "explorer" | "voyager";
 
-export const billing: { id: BillingId; label: string; months: number; discount: number }[] = [
-  { id: "monthly", label: "Monthly", months: 1, discount: 0 },
-  { id: "sixmonth", label: "6 months", months: 6, discount: 0.1 },
-  { id: "annual", label: "Annual", months: 12, discount: 0.2 },
+/** Longer plans keep the same price per box and add free boxes instead of a discount. */
+export const billing: { id: BillingId; label: string; months: number; free: number }[] = [
+  { id: "monthly", label: "Monthly", months: 1, free: 0 },
+  { id: "sixmonth", label: "6 months", months: 6, free: 1 },
+  { id: "annual", label: "12 months", months: 12, free: 2 },
 ];
 
 export const plans: {
@@ -285,71 +336,95 @@ export const plans: {
   {
     id: "taster",
     name: "Taster",
-    price: 39,
-    goods: "4 goods",
-    blurb: "A first flight for curious cooks.",
-    features: ["4 small-batch goods", "1 chef recipe card", "Producer postcard"],
+    price: 29,
+    goods: "4 items",
+    blurb: "A first look at a new city.",
+    features: ["4 local items", "Maker story cards", "City postcard"],
   },
   {
     id: "explorer",
     name: "Explorer",
-    price: 59,
-    goods: "7 goods",
-    blurb: "Our most-loved way to travel by taste.",
-    features: ["7 small-batch goods", "3 chef recipe cards", "Producer postcards", "Regional playlist"],
+    price: 49,
+    goods: "7 items",
+    blurb: "Our most popular way to explore.",
+    features: ["7 local items", "Maker story cards", "Local experience guide", "City playlist"],
     popular: true,
   },
   {
     id: "voyager",
     name: "Voyager",
-    price: 89,
-    goods: "10 goods",
-    blurb: "First class, with rare reserve finds.",
+    price: 79,
+    goods: "10 items",
+    blurb: "The full city experience.",
     features: [
-      "10 goods, incl. 1 reserve item",
-      "5 chef recipe cards",
-      "Live cook-along each month",
-      "Priority on limited drops",
+      "10 items, incl. 1 handmade piece",
+      "Local experience guide",
+      "Live meet-the-maker video call",
+      "Early access to limited drops",
     ],
   },
 ];
 
-export const preferences = ["Vegetarian", "Gluten-free", "Nut-free", "Extra heat", "Sweet tooth"];
+export const preferences = ["Vegetarian", "Gluten-free", "Nut-free", "Extra spicy", "Sweet tooth"];
 
 export const testimonials = [
-  { name: "Priya N.", city: "Austin", box: "Kerala Spice Route", quote: "The pepper alone ruined supermarket pepper for me forever. In the best way." },
-  { name: "Tom W.", city: "Leeds", box: "Amalfi Coast", quote: "Opening it felt like a holiday. The marmalade didn't last the weekend." },
-  { name: "Ama O.", city: "Toronto", box: "Oaxaca Market", quote: "The mole recipe card is now a family tradition. My kids ask for 'the airplane box'." },
-  { name: "Lucas M.", city: "Lyon", box: "Kyoto Pantry", quote: "Beautifully packed, nothing wasted, and the matcha was greener than anything I've bought." },
-  { name: "Hannah K.", city: "Melbourne", box: "Cretan Table", quote: "You can taste the hillside in that thyme honey. I'm a subscriber for life." },
-  { name: "Diego R.", city: "Chicago", box: "Andean Highlands", quote: "It arrived cold, fast and with a postcard from the farmer. Genuinely moving." },
-  { name: "Mei L.", city: "Vancouver", box: "Hoi An Kitchen", quote: "The chili crisp is dangerous. The playlist made dinner feel like a trip." },
-  { name: "Sara B.", city: "Copenhagen", box: "Marrakech Souk", quote: "Every month feels like a little passport stamp arriving at the door." },
+  { name: "Priya N.", city: "Austin, TX", box: "Big Apple", quote: "The everything bagel seasoning is on everything now. I felt like I'd spent a weekend in New York." },
+  { name: "Tom W.", city: "Denver, CO", box: "Emerald City", quote: "That blackberry jam didn't last the weekend, and the coffee beans were the best I've had all year." },
+  { name: "Ama O.", city: "Columbus, OH", box: "Music City", quote: "My kids play the vinyl single every night. We're planning a real trip to Nashville now." },
+  { name: "Lucas M.", city: "Portland, OR", box: "Hill Country", quote: "Beautifully packed, nothing wasted, and every item came with a card about the person who made it." },
+  { name: "Hannah K.", city: "Atlanta, GA", box: "Harbor and History", quote: "We made the chowder on a rainy Sunday and read the Freedom Trail guide at dinner. Perfect." },
+  { name: "Diego R.", city: "Phoenix, AZ", box: "Neon Nights", quote: "The neon night light is the coolest thing on my desk, and the prickly pear candy was gone in a day." },
+  { name: "Mei L.", city: "San Diego, CA", box: "Island Aloha", quote: "The passion fruit butter is dangerous. The ukulele lesson made it a family night." },
+  { name: "Sara B.", city: "Minneapolis, MN", box: "Crescent City", quote: "Every box feels like a little stamp in an American passport arriving at the door." },
 ];
 
 export const faqs = [
   {
-    q: "Where does each box fly from?",
-    a: "Every month we feature one region. Our scouts partner directly with small producers there, and your box is packed at origin before it's flown to our hub and then on to your door.",
+    q: "When does Marlowby launch?",
+    a: "Our first box, Big Apple from New York City, ships in May 2027. Join the waitlist to save your spot and get your first box free.",
   },
   {
-    q: "How fresh is the food when it arrives?",
-    a: "Most goods are harvested or made within days of departure. Boxes travel in compostable cold-chain liners that hold 2–6°C, and average 72 hours from origin to doorstep.",
+    q: "What's inside each box?",
+    a: "Four to ten items from one U.S. city: local foods, handmade goods from independent shops, and a cultural experience such as a walking guide, playlist or event voucher. Every item comes with a card about the business that made it.",
+  },
+  {
+    q: "How do you choose the cities and businesses?",
+    a: "Our scouts spend time in each city and work only with locally owned businesses with fewer than 50 employees. We buy every product upfront at the maker's own price.",
   },
   {
     q: "Can I skip, pause or cancel?",
-    a: "Anytime, in two taps. Skip a destination you've already tried, pause for travel, or cancel without calling anyone. Prepaid plans can be paused too.",
+    a: "Anytime, in two taps. Skip a city you already know, pause while you travel, or cancel without calling anyone. Prepaid plans can be paused too.",
   },
   {
     q: "Can you work around dietary needs?",
-    a: "Yes. Tell us about vegetarian, gluten-free, nut-free or heat preferences and we'll swap items to suit. Every product lists full ingredients and allergens.",
-  },
-  {
-    q: "Isn't flying food bad for the planet?",
-    a: "We consolidate boxes into shared cargo space on existing passenger routes, balance every flight's emissions, and use packaging that's 100% compostable or recyclable.",
+    a: "Yes. Tell us about vegetarian, gluten-free, nut-free or spice preferences and we'll swap items to suit. Every food item lists full ingredients and allergens.",
   },
   {
     q: "Where do you deliver?",
-    a: "We currently land in the US, Canada, the UK, the EU and Australia, with more routes opening each season.",
+    a: "We ship to all 50 U.S. states, and shipping is free on every plan.",
   },
 ];
+
+/** What Marlowby stands for: shown in the About section. */
+export const pillars = [
+  {
+    icon: "coins",
+    title: "Makers paid first",
+    text: "We buy every product upfront at the maker's own price. No consignment and no waiting to be paid.",
+  },
+  {
+    icon: "store",
+    title: "Small and independent only",
+    text: "Every business we feature is locally owned and has fewer than 50 employees.",
+  },
+  {
+    icon: "heart",
+    title: "1% back to the neighborhood",
+    text: "1% of every box funds a community grant in that month's city, chosen by the makers themselves.",
+  },
+  {
+    icon: "recycle",
+    title: "Low-waste by design",
+    text: "Recyclable boxes, compostable padding and shipping grouped to cut down on trips.",
+  },
+] as const;

@@ -10,14 +10,14 @@ export const metadata: Metadata = {
     ? new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
     : undefined,
   title: {
-    default: "Marlowby: the world's kitchens, flown to your door",
+    default: "Marlowby: Explore your city, one box at a time",
     template: "%s · Marlowby",
   },
   description:
-    "A new country lands at your door every month. Small-batch pantry goods from 64 countries, harvested, packed and flown fresh in 72 hours.",
+    "Marlowby is a monthly subscription box featuring the best local products, small businesses and cultural experiences from a different U.S. city every month. Launching May 2027.",
   openGraph: {
-    title: "Marlowby: the world's kitchens, flown to your door",
-    description: "Small-batch food from 64 countries, flown fresh every month.",
+    title: "Marlowby: Explore your city, one box at a time",
+    description: "Local products, small businesses and cultural experiences from a new U.S. city every month.",
     type: "website",
   },
 };

@@ -14,7 +14,7 @@ export type PlanSelection = {
 
 export const PLAN_EVENT = "marlowby:plan";
 
-const perBox = (price: number, discount: number) => Math.round(price * (1 - discount));
+const freeLabel = (n: number) => `${n} box${n === 1 ? "" : "es"} free`;
 
 /** Number that eases between values instead of jumping. */
 function Tween({ value, prefix = "" }: { value: number; prefix?: string }) {
@@ -50,7 +50,7 @@ function Tween({ value, prefix = "" }: { value: number; prefix?: string }) {
 
 export function Plans() {
   const [planId, setPlanId] = useState<PlanId>("explorer");
-  const [billId, setBillId] = useState<BillingId>("sixmonth");
+  const [billId, setBillId] = useState<BillingId>("monthly");
   const [prefs, setPrefs] = useState<string[]>([]);
   const [gift, setGift] = useState(false);
   const [sent, setSent] = useState(false);
@@ -58,9 +58,9 @@ export function Plans() {
   const plan = plans.find((p) => p.id === planId)!;
   const bill = billing.find((b) => b.id === billId)!;
   const billIndex = billing.findIndex((b) => b.id === billId);
-  const price = perBox(plan.price, bill.discount);
-  const total = price * bill.months;
-  const saved = (plan.price - price) * bill.months;
+  const price = plan.price;
+  const total = price * (bill.months - bill.free);
+  const saved = price * bill.free;
 
   const togglePref = (p: string) => setPrefs((cur) => (cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
 
@@ -86,9 +86,9 @@ export function Plans() {
             Plans
           </span>
           <h2 id="plans-title" className="h2">
-            Choose your <em className="serif">cabin</em>.
+            Choose your <em className="serif">plan</em>.
           </h2>
-          <p className="lead">Every plan flies a new country each month. Skip, pause or cancel in two taps.</p>
+          <p className="lead">Every plan brings a new U.S. city to your door each month. Skip, pause or cancel in two taps.</p>
         </div>
 
         <fieldset className="billing" data-reveal>
@@ -109,7 +109,7 @@ export function Plans() {
                 className="sr-only"
               />
               {b.label}
-              {b.discount > 0 && <span className="billing-save">−{Math.round(b.discount * 100)}%</span>}
+              {b.free > 0 && <span className="billing-save">+{b.free} free</span>}
             </label>
           ))}
         </fieldset>
@@ -147,10 +147,9 @@ export function Plans() {
                 <span className="plan-blurb">{p.blurb}</span>
                 <span className="plan-price">
                   <span className="plan-amount">
-                    <Tween value={perBox(p.price, bill.discount)} prefix="$" />
+                    ${p.price}
                   </span>
                   <span className="plan-per">/ box</span>
-                  {bill.discount > 0 && <s className="plan-was">${p.price}</s>}
                 </span>
                 <ul className="plan-features">
                   {p.features.map((f) => (
@@ -210,20 +209,24 @@ export function Plans() {
                 <Tween value={total} prefix="$" />
               </span>
               <span className="summary-per">
-                {bill.months === 1 ? "billed monthly" : `billed every ${bill.months} months`}
+                {bill.months === 1
+                  ? "billed monthly"
+                  : `every ${bill.months} months for ${bill.months} boxes`}
               </span>
             </p>
             <p className={`summary-save${saved > 0 ? " is-on" : ""}`}>
-              {saved > 0 ? `You save $${saved} vs. monthly` : "Switch to 6 months or annual to save up to 20%"}
+              {saved > 0
+                ? `${freeLabel(bill.free)} included: you save $${saved}`
+                : "Choose 6 or 12 months to get up to 2 boxes free"}
             </p>
             <a href="#join" className="btn btn-dark btn-lg btn-block" onClick={reserve}>
               {sent ? (
                 <>
-                  <Check size={18} aria-hidden="true" /> Seat held
+                  <Check size={18} aria-hidden="true" /> Box reserved
                 </>
               ) : (
                 <>
-                  Reserve my seat <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+                  Reserve my box <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
                 </>
               )}
             </a>

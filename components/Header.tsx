@@ -8,8 +8,9 @@ import { ScrollProgress } from "./ScrollProgress";
 
 const links = [
   { label: "How it works", href: "#how" },
-  { label: "Destinations", href: "#destinations" },
+  { label: "Cities", href: "#destinations" },
   { label: "Inside the box", href: "#inside" },
+  { label: "About", href: "#about" },
   { label: "Plans", href: "#plans" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -171,7 +172,7 @@ export function Header() {
             Get started <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </nav>
-        <p className="mobile-note">A new country lands at your door every month.</p>
+        <p className="mobile-note">A new U.S. city arrives at your door every month.</p>
       </div>
 
       <ScrollProgress />

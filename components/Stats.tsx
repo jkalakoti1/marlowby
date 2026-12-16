@@ -54,8 +54,8 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const W = 600;
 const H = 220;
 const PAD = { l: 10, r: 10, t: 24, b: 30 };
-const MIN = 100;
-const MAX = 280;
+const MIN = 0;
+const MAX = 14;
 
 const pts = growth.map((v, i) => ({
   x: PAD.l + (i * (W - PAD.l - PAD.r)) / (growth.length - 1),
@@ -103,13 +103,13 @@ function GrowthChart() {
     <div className="chart-card" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
       <div className="chart-head">
         <div>
-          <p className="chart-label">Boxes landed per month</p>
+          <p className="chart-label">Waitlist sign-ups, running total</p>
           <p className="chart-value">
-            {p.v}k <span>{MONTHS[shown]} 2026</span>
+            {p.v.toFixed(1)}k <span>{MONTHS[shown]} 2026</span>
           </p>
         </div>
         <span className="chart-badge">
-          <TrendingUp size={14} aria-hidden="true" /> +122% this year
+          <TrendingUp size={14} aria-hidden="true" /> Growing every month
         </span>
       </div>
       <svg
@@ -117,7 +117,7 @@ function GrowthChart() {
         className="chart"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Boxes landed per month in 2026, rising from ${growth[0]} thousand in January to ${growth[growth.length - 1]} thousand in December.`}
+        aria-label={`Waitlist sign-ups in 2026, growing from ${growth[0]} thousand in January to ${growth[growth.length - 1]} thousand in December.`}
         onPointerMove={move}
         onPointerLeave={() => setHover(null)}
       >
@@ -157,12 +157,12 @@ export function Stats() {
               By the numbers
             </span>
             <h2 id="stats-title" className="h2">
-              A small airline for <em className="serif">big flavor</em>.
+              A community, <em className="serif">before day one</em>.
             </h2>
           </div>
           <p className="lead">
-            Every route is scouted in person, every producer is paid before harvest, and every box is tracked from field
-            to front door.
+            We haven&apos;t shipped a single box yet, and thousands of explorers and over a hundred local businesses have
+            already signed up.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export function Stats() {
           <GrowthChart />
         </div>
         <p className="fineprint" data-reveal>
-          Demo figures for illustration.
+          Pre-launch figures are fictional, for illustration.
         </p>
       </div>
     </section>

@@ -1,13 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, Plane, Star, Timer } from "lucide-react";
+import { ArrowRight, CalendarDays, Plane, Store } from "lucide-react";
 import { destinations } from "@/lib/data";
 import { Cloud, type CloudVariant } from "./Cloud";
-import { Globe } from "./Globe";
+import { RouteMap } from "./RouteMap";
 import { LogoMark } from "./Logo";
 import { MagneticLink } from "./Magnetic";
-import { Mascot } from "./art/Mascot";
 import { CurlyArrow, Sparkle, Squiggle } from "./art/Doodles";
 
 const CYCLE_MS = 4600;
@@ -195,55 +194,60 @@ export function Hero() {
         <div className="hero-copy">
           <a className="hero-badge rise" style={{ "--d": 0 } as React.CSSProperties} href="#destinations">
             <span className="live-dot" aria-hidden="true" />
-            <span className="hero-badge-label">Now boarding</span>
+            <span className="hero-badge-label">Launching May 2027</span>
             <span className="hero-badge-sep" aria-hidden="true" />
-            <span>Box {String(47 + index).padStart(3, "0")} · {d.city}</span>
+            <span className="hero-badge-city">
+              <span className="hero-badge-box">Box {String(d.number).padStart(3, "0")} · </span>
+              {d.city}
+            </span>
             <ArrowRight size={14} aria-hidden="true" />
           </a>
 
           <h1 className="h1">
             <span className="h1-line rise" style={{ "--d": 1 } as React.CSSProperties}>
-              Your{" "}
+              Explore your{" "}
               <span className="doodle-under">
-                kitchen
+                city
                 <Squiggle color="#7FB2FF" />
               </span>
               ,
             </span>
             <span className="h1-line rise" style={{ "--d": 2 } as React.CSSProperties}>
-              now flying to
-            </span>
-            <span className="h1-line rise" style={{ "--d": 3 } as React.CSSProperties}>
-              <span className="sr-only">the world.</span>
-              <span className="rotator" aria-hidden="true">
-                {destinations.map((dest, i) => {
-                  const prev = (index - 1 + destinations.length) % destinations.length;
-                  const state = i === index ? "is-active" : i === prev ? "is-leaving" : "";
-                  return (
-                    <span key={dest.id} className={`rotator-word ${state}`} style={{ color: dest.color }}>
-                      {Array.from(`${dest.city}.`).map((ch, c) => (
-                        <span key={c} className="rotator-char" style={{ "--c": c } as React.CSSProperties}>
-                          {ch === " " ? " " : ch}
-                        </span>
-                      ))}
-                    </span>
-                  );
-                })}
-              </span>
+              one box at a time.
             </span>
           </h1>
 
+          <p className="hero-next rise" style={{ "--d": 3 } as React.CSSProperties}>
+            <span className="hero-next-label">Next stop</span>
+            <span className="sr-only">: a new U.S. city every month.</span>
+            <span className="rotator" aria-hidden="true">
+              {destinations.map((dest, i) => {
+                const prev = (index - 1 + destinations.length) % destinations.length;
+                const state = i === index ? "is-active" : i === prev ? "is-leaving" : "";
+                return (
+                  <span key={dest.id} className={`rotator-word ${state}`} style={{ color: dest.color }}>
+                    {Array.from(`${dest.city}.`).map((ch, c) => (
+                      <span key={c} className="rotator-char" style={{ "--c": c } as React.CSSProperties}>
+                        {ch === " " ? "\u00a0" : ch}
+                      </span>
+                    ))}
+                  </span>
+                );
+              })}
+            </span>
+          </p>
+
           <p className="hero-lead rise" style={{ "--d": 4 } as React.CSSProperties}>
-            Marlowby flies small-batch pantry treasures from 64 countries straight to your door. Harvested, packed
-            and cold-chained in 72 hours, with a new destination every month.
+            Marlowby is a monthly subscription box that celebrates the best local products, small businesses and
+            cultural experiences from a different U.S. city every month. Our first box ships in May 2027.
           </p>
 
           <div className="hero-ctas rise" style={{ "--d": 5 } as React.CSSProperties}>
             <MagneticLink href="#plans" className="btn btn-dark btn-lg">
-              Choose your box <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+              Choose your plan <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </MagneticLink>
             <a href="#destinations" className="btn btn-ghost btn-lg">
-              <Plane size={18} aria-hidden="true" /> Explore routes
+              <Plane size={18} aria-hidden="true" /> See the cities
             </a>
           </div>
 
@@ -255,16 +259,11 @@ export function Hero() {
                 </span>
               ))}
             </div>
-            <div>
-              <div className="stars" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
-                ))}
-              </div>
-              <p>
-                <strong>4.9/5</strong> from 38,000+ tasters
-              </p>
-            </div>
+            <p>
+              Join <strong>12,400+ explorers</strong>
+              <br />
+              already on the waitlist
+            </p>
           </div>
         </div>
 
@@ -279,40 +278,33 @@ export function Hero() {
           }}
           onPointerDown={() => setHeld((n) => n + 1)}
         >
-          <div className="hero-globe">
-            <Globe
-              destinations={destinations}
-              activeId={d.id}
-              onSelect={pickId}
-              ariaLabel="A globe with flight routes from eight destinations to the Marlowby hub. Drag to spin it, tap a pin, or use the destination buttons below."
-            />
-          </div>
-
-          <div className="hero-mascot" aria-hidden="true">
-            <Mascot mood="fly" />
-            <p className="hero-note">
-              give it
-              <br />a spin!
-            </p>
-            <CurlyArrow className="hero-note-arrow" />
-            <Sparkle className="hero-spark hero-spark-1" />
-            <Sparkle className="hero-spark hero-spark-2" />
+          <div className="hero-map">
+            <RouteMap destinations={destinations} activeId={d.id} onSelect={pickId} />
+            <div className="hero-note-wrap" aria-hidden="true">
+              <p className="hero-note">
+                tap a
+                <br />
+                city!
+              </p>
+              <CurlyArrow className="hero-note-arrow" />
+              <Sparkle className="hero-spark hero-spark-1" />
+            </div>
           </div>
 
           <div className="chip chip-rating" aria-hidden="true">
             <span className="chip-icon">
-              <Star size={14} fill="currentColor" strokeWidth={0} />
+              <Store size={14} />
             </span>
             <span>
-              <strong>4.9</strong> avg. rating
+              <strong>120+</strong> local makers
             </span>
           </div>
           <div className="chip chip-time" aria-hidden="true">
             <span className="chip-icon">
-              <Timer size={15} />
+              <CalendarDays size={15} />
             </span>
             <span>
-              <strong>72h</strong> harvest → door
+              <strong>New city</strong> every month
             </span>
           </div>
 
@@ -323,7 +315,7 @@ export function Hero() {
                 <div className="pass-head">
                   <LogoMark size={20} />
                   <span className="pass-brand">Marlowby Air</span>
-                  <span className="pass-tag">MBY {String(47 + index).padStart(3, "0")}</span>
+                  <span className="pass-tag">Box {String(d.number).padStart(3, "0")}</span>
                 </div>
 
                 <div className="pass-route">
@@ -353,9 +345,9 @@ export function Hero() {
                     </dd>
                   </div>
                   <div>
-                    <dt>Flight</dt>
+                    <dt>Ships</dt>
                     <dd key={`${d.id}-f`} className="swap">
-                      {d.flight}
+                      {d.ships}
                     </dd>
                   </div>
                 </dl>
@@ -365,7 +357,7 @@ export function Hero() {
                     <span className="pass-fill" />
                   </div>
                   <ol>
-                    {["Harvested", "Packed", "In flight", "Landed"].map((s, i) => (
+                    {["Scouted", "Packed", "Shipped", "Delivered"].map((s, i) => (
                       <li key={s} style={{ "--s": i } as React.CSSProperties}>
                         {s}
                       </li>
@@ -376,19 +368,6 @@ export function Hero() {
             </article>
           </div>
 
-          <div className="pass-dots" role="group" aria-label="Choose a destination">
-            {destinations.map((dest, i) => (
-              <button
-                key={dest.id}
-                type="button"
-                className={`pass-dot${i === index ? " is-active" : ""}`}
-                style={{ "--accent": dest.color } as React.CSSProperties}
-                aria-label={`${dest.city}, ${dest.country}: ${dest.box}`}
-                aria-pressed={i === index}
-                onClick={() => pick(i)}
-              />
-            ))}
-          </div>
         </div>
       </div>
 

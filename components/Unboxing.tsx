@@ -1,4 +1,4 @@
-import { BookOpen, Headphones, Leaf, Mail, Recycle, Snowflake } from "lucide-react";
+import { HeartHandshake, Headphones, Map as MapIcon, Recycle, Store, Truck } from "lucide-react";
 import { Cloud } from "./Cloud";
 import { LogoMark } from "./Logo";
 import { GoodArt, type GoodKind } from "./art/Vignettes";
@@ -6,31 +6,31 @@ import { GoodArt, type GoodKind } from "./art/Vignettes";
 const goods: { label: string; kind: GoodKind; x: number; y: number }[] = [
   { label: "Coffee", kind: "coffee", x: 12, y: 19 },
   { label: "Preserves", kind: "jam", x: 31, y: 2 },
-  { label: "Recipe cards", kind: "recipe", x: 50, y: -6 },
-  { label: "Spices", kind: "spice", x: 69, y: 2 },
-  { label: "Grains", kind: "grain", x: 88, y: 19 },
+  { label: "City guide", kind: "recipe", x: 50, y: -6 },
+  { label: "Spice blend", kind: "spice", x: 69, y: 2 },
+  { label: "Local grains", kind: "grain", x: 88, y: 19 },
 ];
 
 const features = [
   {
-    Icon: Leaf,
-    title: "4–10 artisan goods",
-    text: "Small-batch and seasonal, often never exported before.",
+    Icon: Store,
+    title: "4–10 local items",
+    text: "Small-batch foods and handmade goods from independent shops.",
   },
   {
-    Icon: BookOpen,
-    title: "Chef recipe cards",
-    text: "Dishes from cooks in the region, tested in ordinary home kitchens.",
+    Icon: HeartHandshake,
+    title: "Maker story cards",
+    text: "Meet the people behind every product, in their own words.",
   },
   {
-    Icon: Mail,
-    title: "Producer postcards",
-    text: "Meet the people behind every jar, in their own words.",
+    Icon: MapIcon,
+    title: "A local experience",
+    text: "A walking guide, event voucher or lesson so you can explore like a local.",
   },
   {
     Icon: Headphones,
-    title: "A playlist for the table",
-    text: "Scan the lid to hear the region while you cook.",
+    title: "A playlist for the city",
+    text: "Scan the lid to hear local artists while you unbox.",
   },
 ];
 
@@ -83,7 +83,7 @@ export function Unboxing() {
                 </text>
               </g>
               <text x="200" y="290" textAnchor="middle" className="unbox-text">
-                FLOWN FRESH · 4°C
+                LOCAL · SMALL-BATCH
               </text>
             </svg>
 
@@ -100,11 +100,11 @@ export function Unboxing() {
               Inside every box
             </span>
             <h2 id="inside-title" className="h2">
-              A whole region, <em className="serif">neatly packed</em>.
+              A whole city, <em className="serif">neatly packed</em>.
             </h2>
             <p className="lead">
-              Each box is a short trip: the pantry staples locals swear by, the recipes to use them, and the stories of
-              the people who made them.
+              Each box is a short trip: the foods locals swear by, handmade goods from neighborhood shops, and a
+              cultural experience to go with them.
             </p>
           </div>
 
@@ -124,13 +124,13 @@ export function Unboxing() {
 
           <ul className="pills" data-reveal aria-label="Packaging promises">
             <li>
-              <Snowflake size={14} aria-hidden="true" /> 2–6°C cold-chain
+              <Truck size={14} aria-hidden="true" /> Free shipping to all 50 states
             </li>
             <li>
-              <Recycle size={14} aria-hidden="true" /> 100% compostable liners
+              <Recycle size={14} aria-hidden="true" /> Recyclable, compostable packing
             </li>
             <li>
-              <Leaf size={14} aria-hidden="true" /> Carbon-balanced flights
+              <HeartHandshake size={14} aria-hidden="true" /> 1% to local community grants
             </li>
           </ul>
         </div>

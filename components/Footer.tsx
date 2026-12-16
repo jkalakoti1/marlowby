@@ -5,16 +5,16 @@ const cols = [
     title: "Explore",
     links: [
       ["How it works", "/#how"],
-      ["Destinations", "/#destinations"],
+      ["Cities", "/#destinations"],
       ["Inside the box", "/#inside"],
-      ["Plans", "/#plans"],
+      ["About us", "/#about"],
     ],
   },
   {
     title: "Help",
     links: [
+      ["Plans and pricing", "/#plans"],
       ["FAQ", "/#faq"],
-      ["Delivery areas", "/#faq"],
       ["Gift a box", "/#plans"],
       ["Join the waitlist", "/#join"],
     ],
@@ -27,7 +27,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Logo />
-          <p>Small-batch food from 64 countries, flown to your door every month.</p>
+          <p>Local products, small businesses and culture from a new U.S. city, delivered every month.</p>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title} className="footer-col">
@@ -48,7 +48,7 @@ export function Footer() {
         </p>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Marlowby</span>
-          <span>A concept demo. Figures, products, producers and reviews are illustrative.</span>
+          <span>A concept site. Businesses, figures and reviews are fictional and for illustration only.</span>
         </div>
       </div>
     </footer>

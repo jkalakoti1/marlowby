@@ -50,10 +50,10 @@ export function HowItWorks() {
             How it works
           </span>
           <h2 id="how-title" className="h2">
-            From the field to your <em className="serif">front door</em>.
+            From their city to your <em className="serif">front door</em>.
           </h2>
           <p className="lead">
-            No warehouses or months on a shelf. Just a straight line from the people who make it to the people who eat it.
+            No mass-produced souvenirs. Just a straight line from local makers to curious explorers.
           </p>
         </div>
 

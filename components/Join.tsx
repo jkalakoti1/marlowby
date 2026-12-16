@@ -51,7 +51,7 @@ export function Join() {
           Final boarding call
         </span>
         <h2 id="join-title" className="h2">
-          Your seat to the world&apos;s <em className="serif">kitchens</em> is waiting.
+          Your next city is <em className="serif">waiting</em>.
         </h2>
 
         {pick && !done && (
@@ -75,7 +75,7 @@ export function Join() {
             <div>
               <p className="join-done-title">You&apos;re on the manifest.</p>
               <p>
-                We&apos;ll let <strong>{email.trim()}</strong> know when Box 047 is wheels-up. (Demo: nothing was sent.)
+                We&apos;ll email <strong>{email.trim()}</strong> before Box 001 ships in May 2027. (Demo: nothing was sent.)
               </p>
             </div>
           </div>
@@ -101,13 +101,13 @@ export function Join() {
               }}
             />
             <button type="submit" className="btn btn-dark">
-              Join the flight <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+              Join the waitlist <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </button>
           </form>
         )}
         {!done && (
           <p id={error ? "join-error" : "join-help"} className={error ? "join-error" : "join-help"} role={error ? "alert" : undefined}>
-            {error || "First box ships free. Skip or cancel anytime. Demo site, so nothing is sent."}
+            {error || "Waitlist members get their first box free. Skip or cancel anytime. Demo site, so nothing is sent."}
           </p>
         )}
       </div>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlowby — Explore Your City, One Box at a Time</title>
+    <meta name="claude:search" content="A website for Marlowby, a monthly subscription box of local goods from a different U.S. city, launching with New York City in May 2027. Visitors scroll through an animated film of a box being delivered and opened, flip through illustrated city postcards, follow a cloud mascot along the launch route, compare plans and try a simulated checkout. Sky-blue landing page with animated illustrations and a boarding-pass motif." />
+    <meta
+      name="description"
+      content="Marlowby is a monthly subscription box of local products, small businesses and cultural experiences from a different U.S. city. Box 001 ships from New York City in May 2027."
+    />
+    <meta name="theme-color" content="#BCD8FF" />
+    <link rel="icon" href="./media/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./media/icon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./media/apple-touch-icon.png" />
+    <!-- Link previews (texts, Discord, Google Classroom, social apps). These need the live address. -->
+    <link rel="canonical" href="https://marlowby-website.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marlowby" />
+    <meta property="og:title" content="Marlowby: Explore your city, one box at a time" />
+    <meta property="og:description" content="A monthly box of local food, handmade goods and culture from a different U.S. city. Box 001 ships from New York City in May 2027." />
+    <meta property="og:url" content="https://marlowby-website.vercel.app/" />
+    <meta property="og:image" content="https://marlowby-website.vercel.app/media/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marlo, a cartoon cloud in a flying cap and scarf, sitting on a blue Marlowby box marked JFK, under the headline Explore your city, one box at a time." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Fonts load without holding up the page; text shows in a fallback font for a moment on slow connections -->
+    <link rel="stylesheet" href="./fonts.css" media="print" data-font />
+    <link rel="stylesheet" href="./fonts-hand.css" media="print" data-font />
+    <noscript><link rel="stylesheet" href="./fonts.css" /><link rel="stylesheet" href="./fonts-hand.css" /></noscript>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Marlowby",
+    "url": "https://marlowby-website.vercel.app/",
+    "logo": "https://marlowby-website.vercel.app/media/apple-touch-icon.png",
+    "email": "hello@marlowby.com",
+    "description": "A monthly subscription box of local food, handmade goods and culture from a different U.S. city."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Marlowby",
+    "url": "https://marlowby-website.vercel.app/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does the first box ship?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Box 001 ships from New York City in May 2027. After that, a new city ships every month: Seattle in June, Nashville in July, Honolulu in August, Boston in September, Austin in October, Las Vegas in November and New Orleans in December."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a box cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Taster is $29 a box with 4 local items. Explorer is $49 with 7 items, and it's the most popular. Voyager is $79 with 10 items, including one handmade piece. Paying for 6 months adds 1 free box, and paying for 12 months adds 2."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is shipping really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every box ships free to all 50 states, in recyclable, compostable packaging."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I skip a month or change my plan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can skip, pause or switch your plan whenever you like."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I have a food allergy or a special diet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Checkout has a Tastes and needs step where you can mark vegetarian, gluten-free, nut-free, extra spicy or sweet tooth."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I send a box as a gift?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. At checkout, choose As a gift and write a message for the printed note that goes in the box."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who makes what's inside?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Independent, locally owned businesses with fewer than 50 employees. We buy every item upfront at the maker's own price, and each box helps fund a community grant in its city."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do waitlist members get?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Their first box free when Box 001 ships from New York City in May 2027."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Marlowby a real company?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Marlowby is a concept for a company that hasn't launched yet. The businesses on this site are fictional, and the checkout is a demo: no card details are collected and no real order is placed."
+        }
+      }
+    ]
+  }
+]
+    </script>
+    <script>
+      // Content is revealed by script. If the scripts ever fail to load, show everything instead of a blank page.
+      (function (root) {
+        root.classList.replace('no-js', 'js');
+        document.querySelectorAll('link[data-font]').forEach(function (link) {
+          if (link.sheet) link.media = 'all';
+          else link.addEventListener('load', function () { link.media = 'all'; });
+        });
+        setTimeout(function () {
+          if (!root.classList.contains('is-ready')) root.classList.replace('js', 'no-js');
+        }, 4000);
+      })(document.documentElement);
+    </script>
+    <script defer src="./data/cities.js"></script>
+    <script defer src="./data/art.js"></script>
+    <script defer src="./data/goods.js"></script>
+    <script defer src="./mascot.js"></script>
+    <script defer src="./film.js"></script>
+    <script defer src="./app.js"></script>
+    <script defer src="./assistant.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <nav class="nav wrap" aria-label="Primary">
+        <a href="#top" class="brand" aria-label="Marlowby home">
+          <span class="brand-mark" aria-hidden="true" data-logo></span>
+          <span class="brand-name">marlowby</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#how-it-works" class="nav-link" data-spy="how-it-works">How it works</a>
+          <a href="#inside" class="nav-link" data-spy="inside">Inside</a>
+          <a href="#route" class="nav-link" data-spy="route">Route</a>
+          <a href="#catalog" class="nav-link" data-spy="catalog">Cities</a>
+          <a href="#quiz" class="nav-link" data-spy="quiz">Quiz</a>
+          <a href="#subscriptions" class="nav-link" data-spy="subscriptions">Plans</a>
+          <a href="#demo-order" class="nav-link" data-gift-link>Gifts</a>
+          <a href="#faq" class="nav-link" data-spy="faq">FAQ</a>
+          <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="orders-pill" id="open-orders-btn" aria-label="View saved demo orders">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+            <span class="orders-pill-label">Orders</span>
+            <span class="orders-count" id="demo-orders-count">0</span>
+          </button>
+          <a href="#waitlist" class="btn btn--light btn--sm magnetic"><span>Join the waitlist</span></a>
+          <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="wrap mobile-menu-inner">
+        <a href="#how-it-works">How it works</a>
+        <a href="#inside">Inside the box</a>
+        <a href="#route">The route</a>
+        <a href="#catalog">Cities</a>
+        <a href="#quiz">City quiz</a>
+        <a href="#subscriptions">Plans</a>
+        <a href="#demo-order" data-gift-link>Give a gift</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#waitlist" class="btn btn--accent btn--block"><span>Join the waitlist</span></a>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- FILM: 3D-rendered frames, one scene per scroll (film.js) -->
+      <section class="film" id="top" aria-label="Box 001, New York City">
+        <div class="film-stage">
+          <!-- The film's first frame, shown at once while the frames load -->
+          <picture class="film-poster" aria-hidden="true">
+            <source media="(max-aspect-ratio: 43/50)" srcset="./media/film/poster-tall.webp" />
+            <img src="./media/film/poster-wide.webp" alt="" fetchpriority="high" />
+          </picture>
+          <canvas class="film-canvas" aria-hidden="true"></canvas>
+          <div class="film-copy">
+            <div class="cap cap-open is-on">
+              <p class="tag"><span class="pill-tag"><span class="pulse-dot" aria-hidden="true"></span>Launching May 2027 with New York City</span></p>
+              <h1 class="hero-title">Explore your city, one&nbsp;box at a time.</h1>
+              <p class="lede">A monthly box of local food, handmade goods and culture from a different U.S. city.</p>
+              <a class="btn btn--accent" href="#waitlist"><span>Join the waitlist</span></a>
+            </div>
+            <div class="cap"><h2>Every box is one city.</h2><p>The first is New York, packed by seven local makers.</p></div>
+            <div class="cap"><h2>Lift the lid.</h2><p>Five local finds, ready to unpack.</p></div>
+            <div class="cap"><h2>Everything bagel seasoning</h2><p>From Five Borough Bagel Co. on the Lower East Side.</p></div>
+            <div class="cap"><h2><span class="nb">Small-batch</span> hot honey</h2><p>For pizza night, and most other nights.</p></div>
+            <div class="cap"><h2>Black and white cookies</h2><p>Half vanilla, half chocolate. No one has to choose.</p></div>
+            <div class="cap"><h2><span class="nb">Screen-printed</span> city tote</h2><p>Made in Bushwick by Stoop and Stitch.</p></div>
+            <div class="cap"><h2>Brooklyn street art walk</h2><p>A map for the part you explore on foot.</p></div>
+            <div class="cap cap-end"><h2>A whole city, out of the box.</h2><p class="cap-act"><button type="button" class="btn btn--accent" data-order-city="new-york"><span>Order this box</span></button><a class="btn btn--light" href="#catalog"><span>See all eight cities</span></a></p></div>
+          </div>
+          <div class="film-hint" aria-hidden="true">
+            <span class="film-hint-ico"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span>
+            <span class="hint-fine">Scroll to unbox</span><span class="hint-touch">Swipe up to unbox</span>
+          </div>
+          <div class="player" role="group" aria-label="Film controls">
+            <button type="button" class="player-btn" id="film-play" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5.4v13.2a.7.7 0 0 0 1.1.6l10-6.6a.7.7 0 0 0 0-1.2l-10-6.6a.7.7 0 0 0-1.1.6Z"/><path class="ico-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+            <div class="player-dots" id="film-dots"></div>
+            <a class="player-skip" href="#how-it-works">Skip</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-a"></div>
+        <div class="marquee-track marquee-track--reverse" id="marquee-b"></div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <section class="section" id="how-it-works">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">How it works</span>
+            <h2 class="section-title">From their city to your <em>front door</em>.</h2>
+            <p class="section-lead">
+              Local makers rarely get to sell beyond their own neighborhood. We scout them, pay them first and bring their city to you.
+            </p>
+          </div>
+
+          <div class="steps" id="steps">
+            <div class="steps-line" aria-hidden="true"><span id="steps-line-fill"></span></div>
+          </div>
+          <span class="hand-note hand-note--steps" aria-hidden="true">free shipping!</span>
+        </div>
+      </section>
+
+      <!-- INSIDE THE BOX -->
+      <section class="section section--paper2" id="inside">
+        <div class="wrap">
+          <div class="section-head section-head--row" data-reveal>
+            <div>
+              <span class="eyebrow">Inside every box</span>
+              <h2 class="section-title">A whole city, <em>neatly packed</em>.</h2>
+            </div>
+            <p class="section-lead">
+              Pick a city and its box opens: what's inside, who made it and the local experience that comes with it.
+            </p>
+          </div>
+
+          <div class="city-tabs" id="inside-tabs" role="group" aria-label="Choose a city box" data-reveal></div>
+
+          <div class="inside-grid" data-reveal>
+            <div class="inside-stage" id="inside-stage">
+              <button type="button" class="unbox" id="inside-unbox"></button>
+              <div class="inside-postcard" id="inside-postcard"></div>
+              <span class="hand-note hand-note--box" aria-hidden="true">tap the box!</span>
+            </div>
+            <div class="inside-panel" id="inside-panel" aria-live="polite"></div>
+          </div>
+
+          <ul class="inside-features" id="inside-features"></ul>
+        </div>
+      </section>
+
+      <!-- ROUTE MAP -->
+      <section class="section section--dark" id="route">
+        <div class="wrap">
+          <div class="route-head" data-reveal>
+            <div>
+              <span class="eyebrow eyebrow--light">The 2027 launch route</span>
+              <h2 class="section-title">Eight cities. One year of <em>boxes</em>.</h2>
+            </div>
+            <div class="route-controls">
+              <button type="button" class="icon-btn" id="route-prev" aria-label="Previous city">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="btn btn--ghost-light btn--sm" id="route-play" aria-pressed="false">
+                <span class="play-ico" aria-hidden="true"></span><span class="route-play-label">Fly with Marlo</span>
+              </button>
+              <button type="button" class="icon-btn" id="route-next" aria-label="Next city">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="route-grid">
+            <div class="route-map" id="flight-map-panel" data-reveal></div>
+            <aside class="route-info" id="route-info" aria-live="polite"></aside>
+          </div>
+
+          <div class="sky-banner" id="sky-banner" aria-hidden="true">
+            <div class="sky-banner-clouds"><span></span><span></span><span></span><span></span></div>
+            <div class="sky-banner-flyer">
+              <div class="sky-banner-flag"><span id="sky-banner-text">Next stop: New York City · May 2027</span></div>
+              <svg class="sky-banner-rope" viewBox="0 0 80 40"><path d="M2 20 Q40 4 78 22" fill="none" stroke="#f4f8ff" stroke-width="1.6" stroke-dasharray="3 4"/></svg>
+              <div class="sky-banner-marlo" data-mascot="fly"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUR STORY -->
+      <section class="section section--paper2" id="story">
+        <div class="wrap story-grid">
+          <div class="story-art" id="story-art" aria-hidden="true">
+            <div class="story-marlo" data-mascot="happy"></div>
+          </div>
+          <div class="story-copy" data-reveal>
+            <span class="eyebrow">Our story</span>
+            <h2 class="section-title">Small makers, <em>whole cities</em>.</h2>
+            <p class="section-lead">Every city is full of people making something great: a bagel bakery on the Lower East Side, a pottery studio in Ballard, a print shop on South Congress. Most of them rarely sell beyond their own neighborhood.</p>
+            <p class="story-text">Marlowby brings those makers to you. Local scouts find independent shops and artists, buy every item upfront at the maker's own price and pack the city into one box. Marlo flies it to your door, and every box helps fund a community grant back in its city.</p>
+            <ul class="story-stats">
+              <li><b>8</b><span>cities on the 2027 route</span></li>
+              <li><b>47</b><span>local makers</span></li>
+              <li><b>50</b><span>states with free shipping</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG -->
+      <section class="section" id="catalog">
+        <div class="wrap">
+          <div class="section-head section-head--row" data-reveal>
+            <div>
+              <span class="eyebrow">City catalog · 2027 season</span>
+              <h2 class="section-title">Every stop, <em>postmarked</em>.</h2>
+            </div>
+            <p class="section-lead">
+              Search the route by city, item or maker, then open any postcard to see the whole box.
+            </p>
+          </div>
+
+          <div class="toolbar" data-reveal>
+            <label class="search">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="city-search" placeholder="Search city, item, maker…" aria-label="Search city catalog" autocomplete="off" />
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <div class="seg" id="region-filters" role="group" aria-label="Filter by region"></div>
+            <div class="seg" id="season-filters" role="group" aria-label="Filter by season"></div>
+          </div>
+
+          <div class="catalog-meta">
+            <span id="catalog-count" aria-live="polite">Showing 8 of 8 cities</span>
+            <span class="hand-note hand-note--inline" aria-hidden="true">tap a city!</span>
+          </div>
+
+          <div class="cities-grid" id="cities-grid"></div>
+        </div>
+      </section>
+
+      <!-- CITY QUIZ -->
+      <section class="section section--sky" id="quiz">
+        <div class="wrap quiz-grid">
+          <div class="section-head quiz-head" data-reveal>
+            <span class="eyebrow">City match</span>
+            <h2 class="section-title">Which city box is <em>yours</em>?</h2>
+            <p class="section-lead">Three quick taps, and Marlo picks the box that fits you best.</p>
+            <div class="quiz-marlo-wrap" aria-hidden="true">
+              <span class="hand-note hand-note--quiz">I know just the place!</span>
+              <div class="quiz-marlo" id="quiz-marlo" data-mascot="fly"></div>
+            </div>
+          </div>
+          <div class="quiz-card" id="quiz-card" data-reveal></div>
+          <p class="sr-only" id="quiz-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- PLANS -->
+      <section class="section section--paper2" id="subscriptions">
+        <div class="wrap">
+          <div class="section-head section-head--center" data-reveal>
+            <span class="eyebrow">Plans and pricing</span>
+            <h2 class="section-title">Choose how you <em>explore</em>.</h2>
+            <p class="section-lead">
+              Every box ships free to all 50 states. Longer plans keep the same price per box and add free boxes.
+            </p>
+            <div class="toggle toggle--3" id="billing-toggle" role="group" aria-label="Billing">
+              <span class="toggle-thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="plans-grid" id="plans-grid"></div>
+          <span class="hand-note hand-note--plans" aria-hidden="true">skip anytime!</span>
+        </div>
+      </section>
+
+      <!-- DEMO ORDER -->
+      <section class="section" id="demo-order">
+        <div class="wrap">
+          <div class="section-head section-head--row" data-reveal>
+            <div>
+              <span class="eyebrow">Interactive demo checkout</span>
+              <h2 class="section-title">Book your first <em>flight</em>.</h2>
+            </div>
+            <p class="section-lead">
+              Pick a plan and a starting city, place a simulated order, then follow the box until it lands and opens on your doorstep.
+            </p>
+          </div>
+          <div class="demo-shell" id="demo-shell"></div>
+        </div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section class="section section--paper2" id="community">
+        <div class="wrap community-grid">
+          <div class="panel" data-reveal>
+            <span class="eyebrow">Community curation</span>
+            <h2 class="panel-title">Vote for our next <em>city stop</em>.</h2>
+            <p class="section-lead">
+              Where should our scouts head after the 2027 route? Your votes help pick the next makers we meet.
+            </p>
+            <div class="vote-list" id="vote-list"></div>
+          </div>
+
+          <div class="panel panel--dark" id="waitlist" data-reveal>
+            <span class="pill-tag pill-tag--gold">Final boarding call</span>
+            <h2 class="panel-title">Your next city is <em>waiting</em>.</h2>
+            <p class="section-lead">
+              Waitlist members get their first box free when Box 001 ships from New York City in May 2027.
+            </p>
+            <form class="waitlist" id="waitlist-form" novalidate>
+              <label class="sr-only" for="waitlist-email">Email address</label>
+              <input type="email" id="waitlist-email" placeholder="you@example.com" required autocomplete="email" />
+              <button type="submit" class="btn btn--accent" id="waitlist-btn">
+                <span class="waitlist-btn-label">Join the waitlist</span>
+                <svg class="waitlist-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+            </form>
+            <p class="waitlist-note">We only use your email for launch news. No spam, and you can leave anytime. <a href="./privacy.html">Privacy</a></p>
+            <div class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></div>
+            <div class="wl-pass-wrap" id="waitlist-pass" hidden></div>
+            <div class="panel-marlo">
+              <span class="hand-note hand-note--marlo" aria-hidden="true">hi, neighbor! I'm Marlo</span>
+              <div class="panel-nimbus" id="waitlist-nimbus" data-mascot="fly"></div>
+            </div>
+
+            <div class="panel-notes">
+              <div>
+                <strong>Makers are paid first</strong>
+                <p>We buy every item upfront, at the maker's own price.</p>
+              </div>
+              <div>
+                <strong>Only independents</strong>
+                <p>Locally owned businesses with fewer than 50 employees.</p>
+              </div>
+              <div>
+                <strong>Every box gives back</strong>
+                <p>Each box helps fund a community grant in its city.</p>
+              </div>
+              <div>
+                <strong>Nothing wasted</strong>
+                <p>Recyclable, compostable packing in every box.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="wrap faq-grid">
+          <div class="section-head faq-head" data-reveal>
+            <span class="eyebrow">Questions</span>
+            <h2 class="section-title">Good to <em>know</em>.</h2>
+            <p class="section-lead">Short answers about the launch, plans, shipping and what's inside.</p>
+            <div class="faq-ask"><button type="button" class="btn btn--ghost btn--sm" data-ask-open><span>Ask Marlo a question</span></button><span class="hand-note hand-note--faq" aria-hidden="true">still curious?</span></div>
+          </div>
+          <div class="faq-list" data-reveal>
+            <details class="faq-item">
+              <summary><span>When does the first box ship?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Box 001 ships from New York City in May 2027. After that, a new city ships every month: Seattle in June, Nashville in July, Honolulu in August, Boston in September, Austin in October, Las Vegas in November and New Orleans in December.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>How much does a box cost?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Taster is $29 a box with 4 local items. Explorer is $49 with 7 items, and it's the most popular. Voyager is $79 with 10 items, including one handmade piece. Paying for 6 months adds 1 free box, and paying for 12 months adds 2.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Is shipping really free?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes. Every box ships free to all 50 states, in recyclable, compostable packaging.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Can I skip a month or change my plan?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes. You can skip, pause or switch your plan whenever you like.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What if I have a food allergy or a special diet?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Checkout has a Tastes and needs step where you can mark vegetarian, gluten-free, nut-free, extra spicy or sweet tooth.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Can I send a box as a gift?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes. At checkout, choose As a gift and write a message for the printed note that goes in the box.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Who makes what's inside?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Independent, locally owned businesses with fewer than 50 employees. We buy every item upfront at the maker's own price, and each box helps fund a community grant in its city.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What do waitlist members get?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Their first box free when Box 001 ships from New York City in May 2027.</p><a class="btn btn--accent btn--sm" href="#waitlist"><span>Join the waitlist</span></a></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Is Marlowby a real company?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Marlowby is a concept for a company that hasn't launched yet. The businesses on this site are fictional, and the checkout is a demo: no card details are collected and no real order is placed.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section section--paper2" id="contact">
+        <div class="wrap contact-grid">
+          <div class="section-head contact-head" data-reveal>
+            <span class="eyebrow">Contact</span>
+            <h2 class="section-title">Say <em>hello</em>.</h2>
+            <p class="section-lead">Questions about boxes, gifts or the launch? Write to us.</p>
+            <div class="contact-cards">
+              <a class="contact-card" href="mailto:hello@marlowby.com"><strong>General questions</strong><span>hello@marlowby.com</span></a>
+              <a class="contact-card" href="mailto:makers@marlowby.com"><strong>For makers</strong><span>makers@marlowby.com</span><small>Make something great in one of our cities? We buy wholesale, upfront.</small></a>
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate data-reveal>
+            <div class="contact-row">
+              <label class="contact-field"><span>Your name</span><input type="text" id="contact-name" autocomplete="name" required /></label>
+              <label class="contact-field"><span>Your email</span><input type="email" id="contact-email" autocomplete="email" required /></label>
+            </div>
+            <label class="contact-field"><span>Topic</span>
+              <select id="contact-topic">
+                <option value="boxes">A question about boxes</option>
+                <option value="gifts">Gifts</option>
+                <option value="makers">I'm a maker</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <label class="contact-field"><span>Message</span><textarea id="contact-message" rows="5" required></textarea></label>
+            <button type="submit" class="btn btn--accent"><span>Write the email</span></button>
+            <p class="contact-note">This opens your email app with your message ready to send.</p>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <p class="footer-line">Explore your city, <em>one box at a time.</em></p>
+          <a href="#top" class="btn btn--ghost-light btn--sm magnetic" id="back-to-top"><span>Back to top</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </a>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col footer-col--brand">
+            <a href="#top" class="brand footer-brand" aria-label="Marlowby home"><span class="brand-mark" aria-hidden="true" data-logo></span><span class="brand-name">marlowby</span></a>
+            <p>A monthly box of local food, handmade goods and culture from a different U.S. city.</p>
+            <a class="footer-mail" href="mailto:hello@marlowby.com">hello@marlowby.com</a>
+          </div>
+          <nav class="footer-col" aria-label="Explore">
+            <h2>Explore</h2>
+            <a href="#how-it-works">How it works</a>
+            <a href="#inside">Inside the box</a>
+            <a href="#route">The route</a>
+            <a href="#catalog">Cities</a>
+            <a href="#quiz">City quiz</a>
+          </nav>
+          <nav class="footer-col" aria-label="Boxes">
+            <h2>Boxes</h2>
+            <a href="#subscriptions">Plans and pricing</a>
+            <a href="#demo-order" data-gift-link>Give a gift</a>
+            <a href="#demo-order">Demo checkout</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="#story">Our story</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:makers@marlowby.com">For makers</a>
+            <a href="#waitlist">Join the waitlist</a>
+          </nav>
+        </div>
+        <div class="footer-word" aria-hidden="true">marlowby<span class="footer-marlo" data-mascot="happy"></span></div>
+        <div class="footer-bottom">
+          <span>&copy; <span data-year>2026</span> Marlowby. Concept site for a pre-launch company; businesses are fictional.</span>
+          <nav class="footer-links" aria-label="Legal">
+            <a href="./privacy.html">Privacy</a>
+            <a href="./terms.html">Terms</a>
+            <a href="./accessibility.html">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="city-modal" role="dialog" aria-modal="true" aria-labelledby="city-modal-title" aria-hidden="true">
+      <div class="modal-scrim" data-close></div>
+      <div class="modal-panel" id="city-modal-panel" tabindex="-1"></div>
+    </div>
+
+    <div class="modal" id="orders-modal" role="dialog" aria-modal="true" aria-labelledby="orders-modal-title" aria-hidden="true">
+      <div class="modal-scrim" data-close></div>
+      <div class="modal-panel" id="orders-modal-panel" tabindex="-1"></div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  </body>
+</html>
